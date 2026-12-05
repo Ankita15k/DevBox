@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in DevBox
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the details below so maintainers and contributors can reproduce and fix the issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+      placeholder: Describe what happened...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Frontend
+        - Backend
+        - Tool / Utility
+        - Documentation
+        - CI / Setup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, Node.js version (if applicable).
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 24.04 / macOS
+        - Browser: Chrome / Firefox
+        - Node.js: v20.x
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context / Screenshots
+      description: Add any screenshots, logs, or extra context here.

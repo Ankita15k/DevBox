@@ -1,0 +1,24 @@
+{
+  "name": "devbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevBox – Modular Component & Micro-Tool Library",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --workspace=@devbox/frontend run dev --if-present",
+    "dev:backend": "npm --workspace=@devbox/backend run dev --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "license": "MIT"
+}
