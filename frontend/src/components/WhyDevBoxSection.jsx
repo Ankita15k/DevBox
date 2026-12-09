@@ -20,9 +20,9 @@ export function WhyDevBoxSection() {
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-md rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 shadow-lg dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30">
             {/* Floating exact logo */}
-            <div className="absolute -left-3 top-6 flex h-11 w-16 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-1.5 shadow-lg ring-2 ring-white dark:ring-slate-800">
+            <div className="absolute -left-3 top-6 flex h-11 w-16 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-2 shadow-lg ring-2 ring-white dark:bg-slate-900 dark:ring-slate-800">
               <img
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="DevBox Logo"
                 className="h-full w-full object-contain"
               />

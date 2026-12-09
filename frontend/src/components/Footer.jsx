@@ -6,9 +6,9 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1 shadow-xs ring-1 ring-slate-900/10 dark:ring-white/15">
+          <span className="inline-flex h-10 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1.5 shadow-xs ring-1 ring-slate-900/10 dark:bg-slate-900 dark:ring-white/15">
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt="DevBox Logo"
               className="h-full w-full object-contain"
             />

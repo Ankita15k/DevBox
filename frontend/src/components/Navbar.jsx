@@ -26,9 +26,9 @@ export function Navbar({
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a href="#top" className="flex items-center gap-2.5 shrink-0">
-          <span className="inline-flex h-9 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1 shadow-sm ring-1 ring-slate-900/10 dark:ring-white/15">
+          <span className="inline-flex h-10 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1.5 shadow-sm ring-1 ring-slate-900/10 dark:bg-slate-900 dark:ring-white/15">
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt="DevBox Logo"
               className="h-full w-full object-contain"
             />

@@ -1,101 +1,290 @@
+<div align="center">
+
+<img src="frontend/public/logo.png" width="140" alt="DevBox Logo"/>
+
 # DevBox – Modular Component & Micro-Tool Library
 
-> **Status:** In Development (Specification Phase)  
-> **Architecture:** Modular Monorepo (MERN Stack + TypeScript)
+<p align="center">
+  <strong>An all-in-one open-source developer toolbox built with React, Vite, Tailwind CSS, and Express.js.</strong>
+</p>
 
-DevBox is a centralized developer productivity platform offering a collection of independent, browser-based developer utilities. It enables developers to run common programming tools, organize reusable code snippets, bookmark favorite utilities, and share snippets publicly—all within a modular architecture where new tools can be developed and integrated independently.
+<p align="center">
+  Run browser-based developer utilities, search and filter tools in real time, and build modular tools independently — all in one clean monorepo.
+</p>
 
-For the full specification, see [SRS.md](./SRS.md).
+<p align="center">
 
----
+[![Documentation](https://img.shields.io/badge/📖_Setup_Guide-Read_Docs-success?style=for-the-badge)](./docs/SETUP.md)
+[![Contributing](https://img.shields.io/badge/🤝_Contributing-Read_Guide-blue?style=for-the-badge)](./.github/CONTRIBUTING.md)
+[![Report Bug](https://img.shields.io/badge/🐛_Report_Bug-red?style=for-the-badge)](../../issues/new?template=bug_report.yml)
+[![Request Feature](https://img.shields.io/badge/✨_Request_Feature-purple?style=for-the-badge)](../../issues/new?template=feature_request.yml)
 
-## Key Features
+<img src="https://img.shields.io/badge/version-0.1.0-blue?style=for-the-badge" alt="version"/>
+<img src="https://img.shields.io/badge/PRs-welcome-teal?style=for-the-badge" alt="PRs Welcome"/>
+<img src="https://img.shields.io/github/repo-size/Ankita15k/DevBox?style=for-the-badge" alt="Repo Size"/>
+<img src="https://img.shields.io/badge/license-MIT-red?style=for-the-badge" alt="MIT License"/>
+<img src="https://img.shields.io/badge/monorepo-npm_workspaces-pink?style=for-the-badge" alt="npm Workspaces"/>
 
-- **Developer Tool Library:** Categorized, searchable, and tag-filterable collection of browser-based utilities accessible without mandatory registration.
-- **Modular Tool Architecture:** Every utility is a self-contained React component following a shared TypeScript contract (`DevBoxTool`), allowing contributors to build tools without modifying unrelated modules.
-- **Personal Developer Dashboard:** Quick access to recently used tools, favorite utilities, saved snippets, and user profile details.
-- **Snippet Management & Public Sharing:** Create, edit, tag, and search code snippets with optional unique public share URLs and revocable access.
-- **Authentication & Role-Based Access Control:** Secure JWT-based authentication supporting Guest, Registered User, Contributor, Moderator, and Admin roles.
-- **Administrative Panel:** User and role management, tool approval/availability controls, content moderation, and basic usage analytics.
+</p>
 
----
+<!-- Social & GitHub Stats -->
+<p align="center">
+  <a href="https://github.com/Ankita15k/DevBox"><img src="https://badges.frapsoft.com/os/v1/open-source.svg?v=103" alt="Open Source Love"/></a>
+  <img src="https://img.shields.io/github/forks/Ankita15k/DevBox" alt="GitHub forks"/>
+  <img src="https://img.shields.io/github/stars/Ankita15k/DevBox" alt="GitHub stars"/>
+  <img src="https://img.shields.io/github/contributors/Ankita15k/DevBox" alt="GitHub contributors"/>
+  <img src="https://img.shields.io/github/last-commit/Ankita15k/DevBox" alt="GitHub last commit"/>
+</p>
 
-## Planned Developer Utilities
-
-| Tool | Core Functionality |
-| --- | --- |
-| **JSON Formatter** | Format, validate, and minify JSON |
-| **Regex Tester** | Test regular expressions against input text |
-| **JWT Decoder** | Decode JWT header and payload |
-| **Markdown Previewer** | Convert Markdown into formatted output |
-| **Color Palette Generator** | Generate and copy color palettes |
-| **Base64 Encoder/Decoder** | Encode and decode Base64 strings |
-| **UUID Generator** | Generate unique identifiers |
-| **CSS Shadow Generator** | Generate CSS `box-shadow` properties |
-| **URL Parser** | Extract URL components |
-| **Hash Generator** | Generate supported cryptographic hashes |
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query |
-| **Backend** | Node.js, Express.js, TypeScript, REST APIs (`/api/v1`), JWT Authentication |
-| **Database** | MongoDB, Mongoose ODM |
-| **Deployment & CI/CD** | Vercel (Frontend), Render (Backend), MongoDB Atlas (Database), GitHub Actions |
+</div>
 
 ---
 
-## Modular Tool Contract
+## ⚡ Features
 
-Tools are designed to be self-contained and registered using a shared TypeScript interface (planned under `packages/tool-contracts`):
+### Available Now
+- 🧰 **10 Interactive Developer Utilities** — JSON Formatter, Regex Tester, JWT Decoder, Markdown Previewer, Color Palette Generator, Base64 Encoder, UUID Generator, CSS Shadow Generator, URL Parser, and Hash Generator (SHA-256)
+- 🔍 **Instant Tool Search (`Ctrl + K`)** — Filter utilities in real time by name, category, or tag
+- 🌙 **Dark & Light Mode** — Full theme toggle across the entire UI
+- 🧩 **Modular Monorepo Architecture** — Shared `@devbox/tool-contracts` package for standardized tool definitions
+- 📡 **REST API Foundation** — Express.js `/api/v1` endpoints for health checks, tool discovery, and snippets (runs immediately without requiring a database)
 
-```typescript
-export interface DevBoxTool {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  tags: string[];
-  path: string;
-  icon: string;
-  component: React.ComponentType;
-  isPublic: boolean;
-}
+### Planned (see [docs/SRS.md](./docs/SRS.md) & [docs/ROADMAP.md](./docs/ROADMAP.md))
+- 🔐 **Authentication & Profiles** — User registration, login, JWT sessions, and password reset
+- 📊 **Personal Dashboard & Favorites** — Recently used tools, bookmarked utilities, and saved snippets
+- 🔗 **Public Snippet Sharing** — Unique shareable URLs with revocable access
+- 🛡️ **Role-Based Access & Admin Panel** — User, Contributor, Moderator, and Admin management
+
+---
+
+## 🛠 Engineering Stack
+
+| Layer | Component |
+| :--- | :--- |
+| **Frontend** | `React 19`, `Vite 6`, `Tailwind CSS v4`, `Lucide React` |
+| **Backend** | `Node.js`, `Express.js`, `CORS`, `dotenv` |
+| **Monorepo** | `npm Workspaces` (`frontend`, `backend`, `packages/*`) |
+| **Database (Planned)** | `MongoDB` + `Mongoose` |
+| **Deployment** | `Netlify` (Frontend), `Render` (Backend) |
+| **DevOps** | `GitHub Actions` |
+
+---
+
+## 📡 API Endpoints
+
+DevBox exposes its foundational REST API under `/api/v1`.
+
+### ❤️ Health Check
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/v1/health` | Check API status, service name, and timestamp |
+
+### 🧰 Tools
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/v1/tools` | List available tools (supports `?q=` and `?category=`) |
+| `GET` | `/api/v1/tools/:toolId` | Retrieve metadata for a single tool |
+
+### 📝 Snippets
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/v1/snippets` | List snippets (in-memory store for initial setup) |
+| `POST` | `/api/v1/snippets` | Create a new snippet |
+
+> **Note:** Additional planned endpoints for Authentication, Favorites, Public Sharing, and Admin operations are documented in [docs/SRS.md](./docs/SRS.md).
+
+---
+
+## 📂 Current Project Structure
+
+```bash
+DevBox/
+│
+├── backend/
+│   ├── src/
+│   │   ├── data/
+│   │   │   └── tools.seed.js
+│   │   ├── routes/
+│   │   │   ├── health.routes.js
+│   │   │   ├── snippets.routes.js
+│   │   │   └── tools.routes.js
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   │   └── logo.png
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── CtaBanner.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── HeroSection.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── StatsBar.jsx
+│   │   │   ├── ToolModal.jsx
+│   │   │   ├── ToolkitSection.jsx
+│   │   │   └── WhyDevBoxSection.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── tools/
+│   │   │   └── registry.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── packages/
+│   └── tool-contracts/
+│       ├── src/
+│       │   └── index.js
+│       └── package.json
+│
+├── scripts/
+│   └── dev.mjs
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── FAQ.md
+│   ├── ROADMAP.md
+│   ├── SETUP.md
+│   └── SRS.md
+│
+├── tests/
+│   └── README.md
+│
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   ├── feature_request.yml
+│   │   └── config.yml
+│   ├── workflows/
+│   │   └── ci.yml
+│   ├── CONTRIBUTING.md
+│   ├── FUNDING.yml
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+├── .editorconfig
+├── .gitignore
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+├── netlify.toml
+├── package.json
+├── render.yaml
+└── SECURITY.md
 ```
 
-Adding a new utility follows a standardized flow:
-1. Create a dedicated directory for the tool (component, helpers, validation, and unit tests).
-2. Implement the `DevBoxTool` interface.
-3. Register the tool metadata in coordination with the central registry.
-4. Submit a pull request with tests.
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) v20+ (`npm` v10+)
+- [Git](https://git-scm.com/)
+
+### Installation
+
+**1. Fork and clone the repository**
+
+```bash
+git clone https://github.com/<your-username>/DevBox.git
+cd DevBox
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Set up environment variables (optional for local dev)**
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+> Locally, both frontend and backend work out of the box without `.env` or MongoDB. For production, configure `CORS_ORIGIN` on Render and `VITE_API_BASE_URL` on Netlify.
+
+**4. Run the application**
+
+Start both backend and frontend together from the project root:
+
+```bash
+npm run dev
+```
+
+Or run them in separate terminals:
+
+```bash
+# Terminal 1 – Backend API
+npm run dev:backend
+
+# Terminal 2 – Frontend App
+npm run dev:frontend
+```
+
+**5. Open the app**
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:5000/api/v1
+- **Health Check:** http://localhost:5000/api/v1/health
+
+### Production Deployment
+
+- **Backend (Render):** Configured via [render.yaml](./render.yaml). Set `CORS_ORIGIN` to your Netlify URL.
+- **Frontend (Netlify):** Configured via [netlify.toml](./netlify.toml). Set `VITE_API_BASE_URL` to your Render service URL.
 
 ---
 
-## API Overview
+## 📚 Documentation
 
-All backend endpoints are planned under the `/api/v1` prefix:
-
-- **Auth:** `/auth/register`, `/auth/login`, `/auth/logout`, `/auth/refresh`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/me`
-- **Snippets:** `/snippets`, `/snippets/:id`, `/snippets/:id/share`, `/shared/:token`
-- **Favorites:** `/favorites`, `/favorites/:toolId`
-- **Tools:** `/tools`, `/tools/:toolId`
-- **Admin:** `/admin/users`, `/admin/users/:id/role`, `/admin/users/:id/status`, `/admin/analytics`
-
----
-
-## Project Roadmap
-
-1. **Phase 1 – Foundation:** Monorepo setup, frontend/backend scaffolding, MongoDB connection, shared UI components, tool interface & registry, and GitHub workflows.
-2. **Phase 2 – Core Utilities:** Implementation of the initial 10 standalone developer tools.
-3. **Phase 3 – User Management:** Authentication, personal dashboard, snippet CRUD, favorites, and usage history.
-4. **Phase 4 – Advanced Features:** Public snippet sharing, RBAC, admin dashboard, rate limiting, and community tool submissions.
-5. **Phase 5 – Quality & Deployment:** Automated frontend/backend/integration testing, security hardening, performance optimization, and production deployment.
+- [Software Requirements Specification](./docs/SRS.md)
+- [System Architecture](./docs/ARCHITECTURE.md)
+- [Development Roadmap](./docs/ROADMAP.md)
+- [Local Setup Guide](./docs/SETUP.md)
+- [FAQ](./docs/FAQ.md)
+- [Security Policy](./SECURITY.md)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
 
 ---
 
-## Contributing
+## ✨ Contributors – The People Behind DevBox ✨
 
-Contributions are welcome once the Phase 1 foundation is in place. All contributors should follow the shared `DevBoxTool` contract and include appropriate unit tests and documentation updates for new modules. See [SRS.md](./SRS.md) for detailed functional, non-functional, and testing requirements.
+A heartfelt thanks to all the developers who help make **DevBox** better every day!
+
+<p align="center">
+  <a href="https://github.com/Ankita15k/DevBox/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Ankita15k/DevBox" alt="Contributors"/>
+  </a>
+</p>
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions from developers of all experience levels!
+
+**Before you start:**
+1. Read [CONTRIBUTING.md](./.github/CONTRIBUTING.md) carefully.
+2. Check [open issues](../../issues) — look for `good first issue` if you're new.
+3. Comment on the issue you want to work on and wait to be assigned before opening a PR.
+4. Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+---
+
+<p align="center">
+  🌟 Build • Share • Grow 🌟
+  <br/>
+  Made with 💖 for the Open Source Community
+</p>

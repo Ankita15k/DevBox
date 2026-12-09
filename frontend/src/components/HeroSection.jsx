@@ -119,9 +119,9 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
             <div className="mx-auto mt-2 h-3 w-11/12 rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400 dark:from-slate-700 dark:to-slate-800" />
 
             {/* Floating Exact Logo Badge (Left) */}
-            <div className="absolute -left-4 top-10 flex h-12 w-18 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-1.5 shadow-xl ring-2 ring-white dark:ring-slate-800">
+            <div className="absolute -left-4 top-10 flex h-12 w-18 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-2 shadow-xl ring-2 ring-white dark:bg-slate-900 dark:ring-slate-800">
               <img
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="DevBox Mark"
                 className="h-full w-full object-contain"
               />
