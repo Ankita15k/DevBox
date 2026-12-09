@@ -1,0 +1,13 @@
+{
+  "name": "@devbox/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DevBox Node.js + Express + TypeScript REST API",
+  "scripts": {
+    "dev": "echo \"Backend dev server pending Express setup\"",
+    "build": "echo \"Backend build pending TypeScript setup\"",
+    "typecheck": "echo \"Backend typecheck pending TypeScript setup\"",
+    "test": "echo \"Backend tests pending test runner setup\""
+  }
+}
