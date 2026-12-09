@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "DevBox Node.js + Express + TypeScript REST API",
+  "description": "DevBox Node.js + Express REST API",
   "scripts": {
-    "dev": "echo \"Backend dev server pending Express setup\"",
-    "build": "echo \"Backend build pending TypeScript setup\"",
-    "typecheck": "echo \"Backend typecheck pending TypeScript setup\"",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "build": "echo \"Backend is plain JS; no build step required\"",
     "test": "echo \"Backend tests pending test runner setup\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
   }
 }
