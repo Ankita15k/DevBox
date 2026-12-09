@@ -28,7 +28,7 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
             Developer Productivity Suite
           </div>
 
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] dark:text-white">
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1] dark:text-white">
             Supercharge
             <br />
             Your Development
@@ -38,7 +38,7 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             A modern platform with powerful developer tools, code snippets, and a
             thriving community. Build smarter, not harder!
           </p>
@@ -77,7 +77,7 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
                 </span>
               ))}
             </div>
-            <p className="text-xs leading-snug text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-snug text-slate-600 dark:text-slate-400">
               Join <span className="font-bold text-slate-900 dark:text-white">100K+ developers</span>
               <br />
               who love DevBox
@@ -119,11 +119,11 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
             <div className="mx-auto mt-2 h-3 w-11/12 rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400 dark:from-slate-700 dark:to-slate-800" />
 
             {/* Floating Exact Logo Badge (Left) */}
-            <div className="absolute -left-3 top-12 rounded-2xl bg-slate-950 p-1.5 shadow-xl ring-2 ring-white dark:ring-slate-800">
+            <div className="absolute -left-4 top-10 flex h-12 w-18 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-1.5 shadow-xl ring-2 ring-white dark:ring-slate-800">
               <img
                 src="/logo.jpg"
                 alt="DevBox Mark"
-                className="h-11 w-11 rounded-xl object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
 
@@ -134,7 +134,7 @@ export function HeroSection({ onExploreTools, onQuickOpenTool }) {
 
             {/* Floating Checklist Card (Right) */}
             <div className="mt-4 sm:mt-0 sm:absolute sm:-right-4 sm:bottom-6 rounded-2xl border border-slate-100 bg-white/95 p-4 shadow-xl backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
-              <ul className="space-y-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <ul className="space-y-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
                 {[
                   { label: "Format JSON", id: "json-formatter" },
                   { label: "Test Regex", id: "regex-tester" },

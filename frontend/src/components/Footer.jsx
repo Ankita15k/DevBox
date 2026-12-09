@@ -6,23 +6,25 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <img
-            src="/logo.jpg"
-            alt="DevBox Logo"
-            className="h-9 w-9 rounded-xl object-cover shadow-xs ring-1 ring-slate-900/10 dark:ring-white/15"
-          />
+          <span className="inline-flex h-10 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1 shadow-xs ring-1 ring-slate-900/10 dark:ring-white/15">
+            <img
+              src="/logo.jpg"
+              alt="DevBox Logo"
+              className="h-full w-full object-contain"
+            />
+          </span>
           <div>
-            <p className="text-base font-bold text-slate-900 dark:text-white">
+            <p className="text-lg font-bold text-slate-900 dark:text-white">
               DevBox
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               Build. Share. Grow.
             </p>
           </div>
         </div>
 
         {/* Links */}
-        <nav className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-400">
+        <nav className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
           <a href="#top" className="hover:text-slate-900 dark:hover:text-white">
             Home
           </a>
@@ -94,7 +96,7 @@ export function Footer() {
               <Share2 className="h-4 w-4" />
             </a>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400">
             © 2026 DevBox. All rights reserved.
           </p>
         </div>

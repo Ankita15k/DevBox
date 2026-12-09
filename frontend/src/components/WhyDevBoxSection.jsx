@@ -20,11 +20,11 @@ export function WhyDevBoxSection() {
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-md rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 shadow-lg dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30">
             {/* Floating exact logo */}
-            <div className="absolute -left-3 top-6 rounded-2xl bg-slate-950 p-1.5 shadow-lg ring-2 ring-white dark:ring-slate-800">
+            <div className="absolute -left-3 top-6 flex h-11 w-16 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 p-1.5 shadow-lg ring-2 ring-white dark:ring-slate-800">
               <img
                 src="/logo.jpg"
                 alt="DevBox Logo"
-                className="h-10 w-10 rounded-xl object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
 
@@ -81,7 +81,7 @@ export function WhyDevBoxSection() {
             by Developers
           </h2>
 
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
             A modular, extensible platform designed to grow with your needs and
             your community.
           </p>
@@ -90,7 +90,7 @@ export function WhyDevBoxSection() {
             {BENEFITS.map((benefit) => (
               <div
                 key={benefit}
-                className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+                className="flex items-center gap-2.5 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200"
               >
                 <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
                 <span>{benefit}</span>
@@ -103,7 +103,7 @@ export function WhyDevBoxSection() {
               href="https://github.com/Ankita15k/DevBox"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-violet-500"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-violet-500"
             >
               Join the Community
               <ArrowRight className="h-4 w-4" />

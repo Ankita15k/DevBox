@@ -9,6 +9,7 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "dev:frontend": "npm --workspace=@devbox/frontend run dev --if-present",
     "dev:backend": "npm --workspace=@devbox/backend run dev --if-present",
     "build": "npm run build --workspaces --if-present",

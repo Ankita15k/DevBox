@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: devbox-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm --workspace=@devbox/backend run start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        sync: false

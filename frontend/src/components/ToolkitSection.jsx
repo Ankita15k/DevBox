@@ -60,7 +60,7 @@ export function ToolkitSection({
             A Complete Toolkit for Developers
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
             From formatting to debugging, explore a wide range of utilities to
             boost your productivity. Click any utility to launch it instantly.
           </p>
@@ -75,10 +75,10 @@ export function ToolkitSection({
                   onSelectTool(tools[0]);
                 }
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-violet-500"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-violet-500"
             >
               {searchQuery ? "Show All Tools" : "Browse All Tools"}
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -112,7 +112,7 @@ export function ToolkitSection({
                   >
                     {renderToolIcon(tool.icon)}
                   </span>
-                  <span className="text-xs font-semibold leading-snug text-slate-800 dark:text-slate-100">
+                  <span className="text-sm font-semibold leading-snug text-slate-800 dark:text-slate-100">
                     {tool.name}
                   </span>
                 </button>

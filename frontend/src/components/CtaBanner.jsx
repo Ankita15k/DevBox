@@ -12,7 +12,7 @@ export function CtaBanner({ onGetStarted }) {
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               Ready to supercharge your development?
             </h2>
-            <p className="mt-2 text-sm text-indigo-100/80">
+            <p className="mt-2 text-sm sm:text-base text-indigo-100/80">
               Join DevBox today and be part of our growing developer community.
             </p>
           </div>
@@ -21,17 +21,17 @@ export function CtaBanner({ onGetStarted }) {
             <button
               type="button"
               onClick={onGetStarted}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-slate-900 shadow-sm transition-colors hover:bg-indigo-50"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-indigo-50"
             >
               Get Started Free
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" />
             </button>
 
             <a
               href="https://github.com/Ankita15k/DevBox/blob/main/docs/SRS.md"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               Learn More
             </a>

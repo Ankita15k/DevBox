@@ -49,10 +49,10 @@ export function StatsBar() {
               >
                 <Icon className="h-5 w-5" />
               </span>
-              <span className="text-base font-bold text-slate-900 dark:text-white">
+              <span className="text-lg font-bold text-slate-900 dark:text-white">
                 {stat.title}
               </span>
-              <span className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <span className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 {stat.subtitle}
               </span>
             </div>

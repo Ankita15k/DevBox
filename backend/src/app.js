@@ -6,9 +6,17 @@ import { snippetsRouter } from "./routes/snippets.routes.js";
 
 export function createApp() {
   const app = express();
-  const corsOrigin = process.env.CORS_ORIGIN || "http://localhost:5173";
+  const rawOrigins = process.env.CORS_ORIGIN || "http://localhost:5173";
+  const allowedOrigins = rawOrigins
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-  app.use(cors({ origin: corsOrigin }));
+  app.use(
+    cors({
+      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
+    })
+  );
   app.use(express.json({ limit: "1mb" }));
 
   app.use("/api/v1/health", healthRouter);
