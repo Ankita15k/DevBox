@@ -1,6 +1,6 @@
 # DevBox Development Roadmap
 
-This roadmap tracks the planned stages of DevBox from repository setup to release, aligned with [SRS.md](./SRS.md).
+This roadmap tracks the planned stages of DevBox from repository setup to release, aligned with [SRS.md](./SRS.md) and the full tool backlog in [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md).
 
 ---
 

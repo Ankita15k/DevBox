@@ -177,6 +177,7 @@ DevBox/
 ├── .gitignore
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── IMPLEMENTATION_PLAN.md
 ├── LICENSE
 ├── netlify.toml
 ├── package.json
@@ -253,6 +254,7 @@ npm run dev:frontend
 ## 📚 Documentation
 
 - [Software Requirements Specification](./docs/SRS.md)
+- [Contributor Implementation Plan (145+ Tools)](./IMPLEMENTATION_PLAN.md)
 - [System Architecture](./docs/ARCHITECTURE.md)
 - [Development Roadmap](./docs/ROADMAP.md)
 - [Local Setup Guide](./docs/SETUP.md)

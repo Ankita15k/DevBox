@@ -13,6 +13,7 @@ Whether this is your very first open-source pull request or you're an experience
 - [Project Overview](./README.md)
 - [Local Setup Guide](./docs/SETUP.md)
 - [Software Requirements Specification (SRS)](./docs/SRS.md)
+- [Contributor Implementation Plan (145+ Tools)](./IMPLEMENTATION_PLAN.md)
 - [System Architecture](./docs/ARCHITECTURE.md)
 - [Development Roadmap](./docs/ROADMAP.md)
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
@@ -198,7 +199,7 @@ git push origin your-branch-name
 
 DevBox uses a modular monorepo layout (`frontend/`, `backend/`, and `packages/tool-contracts/`). When adding a new utility:
 
-1. Check [docs/SRS.md](./docs/SRS.md) and [packages/tool-contracts/src/index.js](./packages/tool-contracts/src/index.js) for the shared `DevBoxTool` contract shape (`id`, `name`, `description`, `category`, `tags`, `path`, `icon`, `isPublic`, `status`).
+1. Pick a planned tool from [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) and check [docs/SRS.md](./docs/SRS.md) and [packages/tool-contracts/src/index.js](./packages/tool-contracts/src/index.js) for the shared `DevBoxTool` contract shape (`id`, `name`, `description`, `category`, `tags`, `path`, `icon`, `isPublic`, `status`).
 2. Add the tool metadata in `frontend/src/tools/registry.js` and (if exposed via the API) `backend/src/data/tools.seed.js`.
 3. Implement the tool UI/logic cleanly without modifying unrelated tools.
 4. Handle invalid input gracefully with clear, user-friendly error messages.

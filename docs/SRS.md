@@ -130,7 +130,7 @@ The initial application shall include:
 | URL Parser | Extract URL components |
 | Hash Generator | Generate supported cryptographic hashes |
 
-Each tool must operate independently and follow the common tool interface.
+Each tool must operate independently and follow the common tool interface. For the expanded post-MVP catalog of 145+ tools across 15 categories and their Public vs. Auth-Required access tiers, see [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md).
 
 ### FR-04: Personal Dashboard
 
