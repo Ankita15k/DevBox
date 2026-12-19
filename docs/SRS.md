@@ -4,7 +4,7 @@
 **Version:** 1.0  
 **Project Type:** Full-Stack Web Application  
 **Architecture:** Modular Monorepo  
-**Technology:** MERN Stack + TypeScript  
+**Technology:** MERN Stack (JavaScript / React JSX)  
 **Project Status:** Development  
 **Document Purpose:** Development and contributor reference
 
@@ -130,7 +130,7 @@ The initial application shall include:
 | URL Parser | Extract URL components |
 | Hash Generator | Generate supported cryptographic hashes |
 
-Each tool must operate independently and follow the common tool interface.
+Each tool must operate independently and follow the common tool interface. For the expanded post-MVP catalog of 145+ tools across 15 categories and their Public vs. Auth-Required access tiers, see [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md).
 
 ### FR-04: Personal Dashboard
 
@@ -254,7 +254,7 @@ The system shall support:
 
 ### 4.5 Maintainability
 
-- TypeScript should be used across frontend and backend.
+- Consistent JavaScript (ES Modules) and React JSX should be used across frontend and backend, with JSDoc contracts where helpful.
 - Code must follow common naming conventions.
 - Components should have clear responsibilities.
 - All major modules should include appropriate tests.
@@ -270,7 +270,7 @@ DevBox will follow a modular client-server architecture.
 
 **Frontend Layer**
 - React.js
-- TypeScript
+- JavaScript (ES Modules / React JSX)
 - Vite
 - Tailwind CSS
 - React Router
@@ -279,7 +279,7 @@ DevBox will follow a modular client-server architecture.
 **Backend Layer**
 - Node.js
 - Express.js
-- TypeScript
+- JavaScript (ES Modules)
 - REST APIs
 - JWT authentication
 
@@ -288,7 +288,7 @@ DevBox will follow a modular client-server architecture.
 - Mongoose ODM
 
 **Deployment Layer**
-- Vercel
+- Netlify
 - Render
 - MongoDB Atlas
 
@@ -325,25 +325,26 @@ Adding a new tool should primarily require:
 
 Every contributor must follow the shared tool contract.
 
-A proposed TypeScript interface:
+A proposed JSDoc contract (`packages/tool-contracts`):
 
-```typescript
-export interface DevBoxTool {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  tags: string[];
-  path: string;
-  icon: string;
-  component: React.ComponentType;
-  isPublic: boolean;
-}
+```javascript
+/**
+ * @typedef {Object} DevBoxTool
+ * @property {string} id
+ * @property {string} name
+ * @property {string} description
+ * @property {string} category
+ * @property {string[]} tags
+ * @property {string} path
+ * @property {string} icon
+ * @property {unknown} component
+ * @property {boolean} isPublic
+ */
 ```
 
 Example registration:
 
-```typescript
+```javascript
 const uuidGenerator = {
   id: "uuid-generator",
   name: "UUID Generator",
@@ -353,7 +354,7 @@ const uuidGenerator = {
   path: "/tools/uuid-generator",
   icon: "fingerprint",
   component: UUIDGenerator,
-  isPublic: true
+  isPublic: true,
 };
 ```
 
@@ -558,7 +559,7 @@ The application should use:
 
 | Component | Deployment |
 |---|---|
-| Frontend | Vercel |
+| Frontend | Netlify |
 | Backend | Render |
 | Database | MongoDB Atlas |
 | Source code | GitHub |
@@ -644,7 +645,7 @@ DevBox will be considered successful when:
 ## 15. Assumptions and Constraints
 
 - The initial release will be a web application.
-- The project will use a MERN-based architecture with TypeScript.
+- The project will use a MERN-based architecture with JavaScript (ES Modules) and React JSX.
 - Most standalone utilities will execute in the browser.
 - MongoDB Atlas will be used for hosted database storage.
 - Authentication will be required for personalized features.

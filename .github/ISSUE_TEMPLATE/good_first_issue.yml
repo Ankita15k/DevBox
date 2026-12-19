@@ -1,0 +1,76 @@
+name: 🌱 Good First Issue
+description: Create a beginner-friendly task for new and first-time open-source contributors
+title: "[Good First Issue]: "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template helps create clear, welcoming starter tasks for first-time contributors.
+        New to DevBox? Star the repo and read [CONTRIBUTING.md](../../CONTRIBUTING.md) before getting started!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend (frontend/)
+        - Backend API (backend/)
+        - Developer Tool / Utility
+        - Documentation (docs/, README.md)
+        - UI / Styling / Dark Mode
+        - Tests / Tooling
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Estimated Effort
+      options:
+        - Very Easy (< 30 mins — typo, small style tweak, docs)
+        - Easy (1–2 hours — small component, helper, validation)
+        - Beginner+ (2–4 hours — minor feature or tool enhancement)
+    validations:
+      required: true
+
+  - type: textarea
+    id: task
+    attributes:
+      label: Task Description
+      description: Explain clearly what needs to be done and why it helps the project.
+      placeholder: Describe the task in beginner-friendly language...
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Files / Folders to Look At
+      description: Point contributors to the exact files where they'll make changes.
+      placeholder: |
+        - `frontend/src/components/...`
+        - `docs/...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Expected Outcome / Acceptance Criteria
+      description: List the clear conditions for this issue to be considered done.
+      placeholder: |
+        - [ ] Requirement 1
+        - [ ] `npm run build` passes cleanly
+        - [ ] Tested in both light and dark modes (if UI change)
+    validations:
+      required: true
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: Helpful Notes or References
+      description: Add links to docs, similar components, or tips to help the contributor succeed.
+      placeholder: |
+        - Setup guide: `docs/SETUP.md`
+        - Contribution workflow: `CONTRIBUTING.md`

@@ -1,62 +1,106 @@
-name: Bug Report
-description: Report a bug or unexpected behavior in DevBox
+name: 🐛 Bug Report
+description: Report a bug, crash, or unexpected behavior in DevBox
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a bug! Please fill out the details below so maintainers and contributors can reproduce and fix the issue.
-  - type: textarea
-    id: description
-    attributes:
-      label: Bug Description
-      description: A clear and concise description of what the bug is.
-      placeholder: Describe what happened...
-    validations:
-      required: true
-  - type: textarea
-    id: reproduce
-    attributes:
-      label: Steps to Reproduce
-      description: Steps to reproduce the behavior.
-      placeholder: |
-        1. Go to '...'
-        2. Click on '...'
-        3. See error
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected Behavior
-      description: What did you expect to happen?
-    validations:
-      required: true
+        Thanks for taking the time to report a bug! Please fill out the details below so maintainers and contributors can reproduce and fix the issue quickly.
+        For **security vulnerabilities**, please do **not** open a public issue — report privately via [SECURITY.md](../../SECURITY.md).
+
   - type: dropdown
     id: area
     attributes:
       label: Affected Area
+      description: Which part of DevBox is impacted?
       options:
-        - Frontend
-        - Backend
-        - Tool / Utility
-        - Documentation
-        - CI / Setup
+        - Frontend (frontend/)
+        - Backend API (backend/)
+        - Developer Tool / Utility
+        - Shared Contracts (packages/tool-contracts/)
+        - Documentation (docs/, README.md)
+        - CI / Build / Deployment
         - Other
     validations:
       required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How serious is this bug?
+      options:
+        - Low (minor visual issue or typo)
+        - Medium (feature partially broken, workaround exists)
+        - High (core tool or API broken)
+        - Critical (app crashes or blocks usage/build)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Give a clear and concise summary of what went wrong.
+      placeholder: Describe what happened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: List the exact steps needed to reproduce the issue.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Enter '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior / Error Logs
+      description: Paste any console errors, API responses, or stack traces (remove any secrets or tokens first).
+      render: shell
+
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: Browser, OS, Node.js version (if applicable).
+      description: Share your setup details so we can reproduce the bug accurately.
       placeholder: |
-        - OS: Windows 11 / Ubuntu 24.04 / macOS
-        - Browser: Chrome / Firefox
-        - Node.js: v20.x
+        - OS: Windows 11 / macOS / Ubuntu
+        - Browser: Chrome / Firefox / Edge
+        - Theme: Light / Dark
+        - Node.js version: v20.x / v22.x
+        - Running mode: Local (`npm run dev`) / Deployed (Netlify/Render)
+
   - type: textarea
-    id: context
+    id: screenshots
     attributes:
-      label: Additional Context / Screenshots
-      description: Add any screenshots, logs, or extra context here.
+      label: Screenshots / Screen Recording
+      description: Drag and drop screenshots or a short recording if it helps explain the bug.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing issues to make sure this bug hasn't already been reported.
+          required: true
+        - label: I removed any secrets, API keys, or `.env` values from logs/screenshots.
+          required: true
+        - label: I'd like to work on fixing this issue (comment below to get assigned).
+          required: false

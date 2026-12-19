@@ -15,7 +15,7 @@
 <p align="center">
 
 [![Documentation](https://img.shields.io/badge/📖_Setup_Guide-Read_Docs-success?style=for-the-badge)](./docs/SETUP.md)
-[![Contributing](https://img.shields.io/badge/🤝_Contributing-Read_Guide-blue?style=for-the-badge)](./.github/CONTRIBUTING.md)
+[![Contributing](https://img.shields.io/badge/🤝_Contributing-Read_Guide-blue?style=for-the-badge)](./CONTRIBUTING.md)
 [![Report Bug](https://img.shields.io/badge/🐛_Report_Bug-red?style=for-the-badge)](../../issues/new?template=bug_report.yml)
 [![Request Feature](https://img.shields.io/badge/✨_Request_Feature-purple?style=for-the-badge)](../../issues/new?template=feature_request.yml)
 
@@ -151,6 +151,7 @@ DevBox/
 │   └── dev.mjs
 │
 ├── docs/
+│   ├── API_SPEC.md
 │   ├── ARCHITECTURE.md
 │   ├── FAQ.md
 │   ├── ROADMAP.md
@@ -163,17 +164,21 @@ DevBox/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   ├── documentation.yml
 │   │   ├── feature_request.yml
-│   │   └── config.yml
+│   │   ├── good_first_issue.yml
+│   │   └── new_tool_proposal.yml
 │   ├── workflows/
 │   │   └── ci.yml
-│   ├── CONTRIBUTING.md
 │   ├── FUNDING.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 │
 ├── .editorconfig
 ├── .gitignore
 ├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── IMPLEMENTATION_PLAN.md
 ├── LICENSE
 ├── netlify.toml
 ├── package.json
@@ -250,6 +255,8 @@ npm run dev:frontend
 ## 📚 Documentation
 
 - [Software Requirements Specification](./docs/SRS.md)
+- [Predefined API & Page Specification](./docs/API_SPEC.md)
+- [Contributor Implementation Plan (145+ Tools)](./IMPLEMENTATION_PLAN.md)
 - [System Architecture](./docs/ARCHITECTURE.md)
 - [Development Roadmap](./docs/ROADMAP.md)
 - [Local Setup Guide](./docs/SETUP.md)
@@ -276,7 +283,7 @@ A heartfelt thanks to all the developers who help make **DevBox** better every d
 We welcome contributions from developers of all experience levels!
 
 **Before you start:**
-1. Read [CONTRIBUTING.md](./.github/CONTRIBUTING.md) carefully.
+1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) carefully.
 2. Check [open issues](../../issues) — look for `good first issue` if you're new.
 3. Comment on the issue you want to work on and wait to be assigned before opening a PR.
 4. Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).

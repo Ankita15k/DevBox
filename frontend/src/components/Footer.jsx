@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Github, Globe, MessageSquare, Share2, Terminal } from "lucide-react";
 
 export function Footer() {
@@ -25,26 +26,24 @@ export function Footer() {
 
         {/* Links */}
         <nav className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <a href="#top" className="hover:text-slate-900 dark:hover:text-white">
+          <Link to="/" className="hover:text-slate-900 dark:hover:text-white">
             Home
-          </a>
-          <a href="#tools" className="hover:text-slate-900 dark:hover:text-white">
+          </Link>
+          <Link to="/tools" className="hover:text-slate-900 dark:hover:text-white">
             Tools
-          </a>
-          <a href="#why-devbox" className="hover:text-slate-900 dark:hover:text-white">
-            Community
-          </a>
-          <a href="#cta" className="hover:text-slate-900 dark:hover:text-white">
-            About
-          </a>
-          <a
-            href="https://github.com/Ankita15k/DevBox/blob/main/SECURITY.md"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-slate-900 dark:hover:text-white"
-          >
-            Security
-          </a>
+          </Link>
+          <Link to="/snippets" className="hover:text-slate-900 dark:hover:text-white">
+            Snippets
+          </Link>
+          <Link to="/dashboard" className="hover:text-slate-900 dark:hover:text-white">
+            Dashboard
+          </Link>
+          <Link to="/docs/contributing" className="hover:text-slate-900 dark:hover:text-white">
+            Contributors
+          </Link>
+          <Link to="/admin" className="hover:text-slate-900 dark:hover:text-white">
+            Admin
+          </Link>
           <a
             href="https://github.com/Ankita15k/DevBox/blob/main/LICENSE"
             target="_blank"

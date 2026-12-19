@@ -1,0 +1,92 @@
+name: 🧰 New Tool Proposal
+description: Propose a new modular developer utility for the DevBox toolbox
+title: "[Tool]: "
+labels: ["enhancement", "new-tool"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to add a brand-new utility to **DevBox**? Fill out the tool contract details below so it fits cleanly into our modular architecture (`packages/tool-contracts/src/index.js`).
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool Name
+      description: Short, clear display name for the utility.
+      placeholder: e.g., Cron Expression Parser
+    validations:
+      required: true
+
+  - type: input
+    id: tool_id
+    attributes:
+      label: Proposed Tool ID (slug)
+      description: Lowercase kebab-case identifier used in routes and the registry.
+      placeholder: e.g., cron-parser
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Tool Category
+      options:
+        - Formatting
+        - Text
+        - Encoding
+        - Security
+        - Generators
+        - Design
+        - Web
+        - Conversion
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Search Tags
+      description: Comma-separated keywords to help developers discover this tool.
+      placeholder: e.g., cron, schedule, parser, unix
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Core Functionality
+      description: What does the tool do? Include example inputs and expected outputs.
+      placeholder: |
+        - Input: `*/5 * * * *`
+        - Output: "Every 5 minutes" + next 5 scheduled run times
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution
+    attributes:
+      label: Execution Mode
+      description: Does this tool run purely in the browser, or does it need a backend API?
+      options:
+        - Client-side only (runs in browser)
+        - Requires Backend API endpoint (/api/v1/...)
+        - Not sure yet
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: UI / Implementation Notes
+      description: Mention any libraries needed, edge cases, validation rules, or accessibility considerations.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I checked `frontend/src/tools/registry.js` and existing issues to confirm this tool doesn't already exist.
+          required: true
+        - label: I'd like to build this tool myself once approved (comment below to get assigned).
+          required: false

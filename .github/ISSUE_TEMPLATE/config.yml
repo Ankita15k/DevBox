@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security Vulnerability
+  - name: 🔒 Report a Security Vulnerability
     url: https://github.com/Ankita15k/DevBox/security/advisories/new
-    about: Please report security vulnerabilities privately rather than opening a public issue.
-  - name: Project Documentation
+    about: Please report security vulnerabilities privately — never open a public issue.
+  - name: 🤝 Contributing Guide
+    url: https://github.com/Ankita15k/DevBox/blob/main/CONTRIBUTING.md
+    about: New to DevBox? Read the step-by-step workflow and coding standards first.
+  - name: 📖 Project Documentation
     url: https://github.com/Ankita15k/DevBox/tree/main/docs
-    about: Check the SRS, Architecture, Roadmap, and Setup docs before opening an issue.
+    about: Check the SRS, Architecture, Roadmap, Setup guide, and FAQ before opening an issue.
