@@ -24,13 +24,13 @@ test("GET /api/v1/health returns status ok", async () => {
   }
 });
 
-test("GET /api/v1/tools lists all 10 tools and supports search", async () => {
+test("GET /api/v1/tools lists all 11 tools and supports search", async () => {
   const { server, baseUrl } = await startTestServer();
   try {
     const allRes = await fetch(`${baseUrl}/tools`);
     assert.equal(allRes.status, 200);
     const allData = await allRes.json();
-    assert.equal(allData.count, 10);
+    assert.equal(allData.count, 11);
 
     const searchRes = await fetch(`${baseUrl}/tools?q=json`);
     assert.equal(searchRes.status, 200);

@@ -5,7 +5,7 @@ import path from "node:path";
 
 const toolsDir = path.resolve(import.meta.dirname, "../src/tools");
 
-test("All 10 modular tool directories exist", () => {
+test("All 11 modular tool directories exist", () => {
   const expectedIds = [
     "json-formatter",
     "regex-tester",
@@ -17,6 +17,7 @@ test("All 10 modular tool directories exist", () => {
     "css-shadow-generator",
     "url-parser",
     "hash-generator",
+    "rot13-encoder-decoder",
   ];
 
   for (const id of expectedIds) {

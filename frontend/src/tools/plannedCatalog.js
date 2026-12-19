@@ -56,7 +56,6 @@ const CATEGORIES = [
       "Hex to Text Converter",
       "Binary to Text Converter",
       "ASCII Converter",
-      "ROT13 Encoder/Decoder",
       "QR Code Encoder/Decoder",
     ],
   },

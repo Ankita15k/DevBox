@@ -99,4 +99,14 @@ export const INITIAL_TOOLS = [
     icon: "hash",
     status: "active",
   },
+  {
+    toolId: "rot13-encoder-decoder",
+    name: "ROT13 Encoder/Decoder",
+    description: "Encode or decode text with the ROT13 letter substitution cipher.",
+    category: "Encoding",
+    tags: ["rot13", "encode", "decode", "cipher"],
+    route: "/tools/rot13-encoder-decoder",
+    icon: "layers",
+    status: "active",
+  },
 ];

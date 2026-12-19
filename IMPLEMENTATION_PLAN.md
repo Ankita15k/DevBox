@@ -16,9 +16,9 @@ Per [docs/SRS.md](./docs/SRS.md) (FR-02, FR-04, FR-05, FR-07, §4.2):
 
 ---
 
-## 2. Currently Implemented Tools (10 / 145+)
+## 2. Currently Implemented Tools (11 / 145+)
 
-These 10 MVP utilities from SRS FR-03 are already implemented under `frontend/src/tools/<tool-id>/index.jsx` and registered in `frontend/src/tools/registry.js` and `backend/src/data/tools.seed.js`:
+These 11 MVP utilities from SRS FR-03 are already implemented under `frontend/src/tools/<tool-id>/index.jsx` and registered in `frontend/src/tools/registry.js` and `backend/src/data/tools.seed.js`:
 
 1. **JSON Formatter** (`json-formatter`) — Public
 2. **Regex Tester** (`regex-tester`) — Public
@@ -30,6 +30,7 @@ These 10 MVP utilities from SRS FR-03 are already implemented under `frontend/sr
 8. **CSS Shadow Generator** (`css-shadow-generator`) — Public
 9. **URL Parser** (`url-parser`) — Public
 10. **Hash Generator** (`hash-generator`) — Public
+11. **ROT13 Encoder/Decoder** (`rot13-encoder-decoder`) — Public
 
 ---
 
@@ -93,7 +94,7 @@ These 10 MVP utilities from SRS FR-03 are already implemented under `frontend/sr
 | Hex to Text Converter | Public | Client-side | Planned |
 | Binary to Text Converter | Public | Client-side | Planned |
 | ASCII Converter | Public | Client-side | Planned |
-| ROT13 Encoder/Decoder | Public | Client-side | Planned |
+| ROT13 Encoder/Decoder | Public | Client-side | Implemented |
 | QR Code Encoder/Decoder | Public | Client-side | Planned |
 
 ### Category 5: Security & Cryptography Tools
