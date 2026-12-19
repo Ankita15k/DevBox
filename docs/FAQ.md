@@ -13,7 +13,7 @@ DevBox is planned on the **MERN Stack with TypeScript**:
 - **Database:** MongoDB with Mongoose ODM
 
 ### Can I contribute a new developer tool?
-Yes! Once the Phase 2 foundation and `packages/tool-contracts` are set up, contributors will be able to create self-contained tool modules implementing the `DevBoxTool` interface. See [.github/CONTRIBUTING.md](../.github/CONTRIBUTING.md) for the workflow.
+Yes! Once the Phase 2 foundation and `packages/tool-contracts` are set up, contributors will be able to create self-contained tool modules implementing the `DevBoxTool` interface. See [CONTRIBUTING.md](../CONTRIBUTING.md) for the workflow.
 
 ### Do I need to create an account to use the tools?
 No. According to `docs/SRS.md`, public developer utilities will be usable without mandatory registration. An account will only be required for personalized features such as saving snippets, bookmarking favorites, and viewing usage history.

@@ -15,7 +15,7 @@
 <p align="center">
 
 [![Documentation](https://img.shields.io/badge/📖_Setup_Guide-Read_Docs-success?style=for-the-badge)](./docs/SETUP.md)
-[![Contributing](https://img.shields.io/badge/🤝_Contributing-Read_Guide-blue?style=for-the-badge)](./.github/CONTRIBUTING.md)
+[![Contributing](https://img.shields.io/badge/🤝_Contributing-Read_Guide-blue?style=for-the-badge)](./CONTRIBUTING.md)
 [![Report Bug](https://img.shields.io/badge/🐛_Report_Bug-red?style=for-the-badge)](../../issues/new?template=bug_report.yml)
 [![Request Feature](https://img.shields.io/badge/✨_Request_Feature-purple?style=for-the-badge)](../../issues/new?template=feature_request.yml)
 
@@ -167,13 +167,13 @@ DevBox/
 │   │   └── config.yml
 │   ├── workflows/
 │   │   └── ci.yml
-│   ├── CONTRIBUTING.md
 │   ├── FUNDING.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 │
 ├── .editorconfig
 ├── .gitignore
 ├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── netlify.toml
 ├── package.json
@@ -276,7 +276,7 @@ A heartfelt thanks to all the developers who help make **DevBox** better every d
 We welcome contributions from developers of all experience levels!
 
 **Before you start:**
-1. Read [CONTRIBUTING.md](./.github/CONTRIBUTING.md) carefully.
+1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) carefully.
 2. Check [open issues](../../issues) — look for `good first issue` if you're new.
 3. Comment on the issue you want to work on and wait to be assigned before opening a PR.
 4. Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
