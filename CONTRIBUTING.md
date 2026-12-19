@@ -13,6 +13,7 @@ Whether this is your very first open-source pull request or you're an experience
 - [Project Overview](./README.md)
 - [Local Setup Guide](./docs/SETUP.md)
 - [Software Requirements Specification (SRS)](./docs/SRS.md)
+- [Predefined API & Page Specification](./docs/API_SPEC.md)
 - [Contributor Implementation Plan (145+ Tools)](./IMPLEMENTATION_PLAN.md)
 - [System Architecture](./docs/ARCHITECTURE.md)
 - [Development Roadmap](./docs/ROADMAP.md)

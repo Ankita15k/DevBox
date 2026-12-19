@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { ChevronDown, Moon, Search, Sun } from "lucide-react";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export function Navbar({
   searchQuery,
@@ -9,6 +11,7 @@ export function Navbar({
   apiConnected,
 }) {
   const searchInputRef = useRef(null);
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -21,11 +24,16 @@ export function Navbar({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const navLinkClass = ({ isActive }) =>
+    isActive
+      ? "relative py-1 font-semibold text-indigo-600 dark:text-indigo-400 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-indigo-600 dark:after:bg-indigo-400"
+      : "transition-colors hover:text-slate-900 dark:hover:text-white";
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a href="#top" className="flex items-center gap-2.5 shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <span className="inline-flex h-10 w-14 items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-1.5 shadow-sm ring-1 ring-slate-900/10 dark:bg-slate-900 dark:ring-white/15">
             <img
               src="/logo.png"
@@ -36,41 +44,30 @@ export function Navbar({
           <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
             DevBox
           </span>
-        </a>
+        </Link>
 
         {/* Primary Navigation */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a
-            href="#top"
-            className="relative py-1 font-semibold text-indigo-600 dark:text-indigo-400 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-indigo-600 dark:after:bg-indigo-400"
-          >
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <NavLink to="/" end className={navLinkClass}>
             Home
-          </a>
-          <a
-            href="#tools"
-            className="inline-flex items-center gap-1 transition-colors hover:text-slate-900 dark:hover:text-white"
-          >
-            Tools
-            <ChevronDown className="h-3.5 w-3.5 opacity-70" />
-          </a>
-          <a
-            href="#tools"
-            className="transition-colors hover:text-slate-900 dark:hover:text-white"
-          >
+          </NavLink>
+          <NavLink to="/tools" className={navLinkClass}>
+            <span className="inline-flex items-center gap-1">
+              Tools
+              <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+            </span>
+          </NavLink>
+          <NavLink to="/snippets" className={navLinkClass}>
             Snippets
-          </a>
-          <a
-            href="#why-devbox"
-            className="transition-colors hover:text-slate-900 dark:hover:text-white"
-          >
-            Community
-          </a>
-          <a
-            href="#cta"
-            className="transition-colors hover:text-slate-900 dark:hover:text-white"
-          >
-            About
-          </a>
+          </NavLink>
+          <NavLink to="/docs/contributing" className={navLinkClass}>
+            Contributors
+          </NavLink>
+          {user && (
+            <NavLink to="/dashboard" className={navLinkClass}>
+              Dashboard
+            </NavLink>
+          )}
         </nav>
 
         {/* Search + Actions */}
@@ -113,19 +110,37 @@ export function Navbar({
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
-          <a
-            href="#tools"
-            className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            Login
-          </a>
-
-          <a
-            href="#tools"
-            className="inline-flex items-center rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 transition-all hover:from-indigo-500 hover:to-violet-500"
-          >
-            Get Started
-          </a>
+          {user ? (
+            <>
+              <Link
+                to="/favorites"
+                className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Favorites
+              </Link>
+              <Link
+                to="/profile"
+                className="inline-flex items-center rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 transition-all hover:from-indigo-500 hover:to-violet-500"
+              >
+                Profile
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex items-center rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 transition-all hover:from-indigo-500 hover:to-violet-500"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

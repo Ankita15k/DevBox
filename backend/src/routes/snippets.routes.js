@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { isDbConnected } from "../config/db.js";
 import { SnippetModel } from "../models/Snippet.model.js";
 
-const snippetsStore = [
+export const snippetsStore = [
   {
     id: "snp-1",
     title: "Debounce Helper (JavaScript)",
@@ -43,14 +43,37 @@ const snippetsStore = [
 export const snippetsRouter = Router();
 export const sharedRouter = Router();
 
-snippetsRouter.get("/", async (_req, res) => {
+snippetsRouter.get("/", async (req, res) => {
+  const q = typeof req.query.q === "string" ? req.query.q.trim().toLowerCase() : "";
+  const language =
+    typeof req.query.language === "string" ? req.query.language.trim().toLowerCase() : "";
+
   if (isDbConnected()) {
-    const docs = await SnippetModel.find().sort({ createdAt: -1 });
+    const filter = {};
+    if (language) filter.language = new RegExp(`^${language}$`, "i");
+    if (q) {
+      filter.$or = [
+        { title: new RegExp(q, "i") },
+        { description: new RegExp(q, "i") },
+        { tags: new RegExp(q, "i") },
+      ];
+    }
+    const docs = await SnippetModel.find(filter).sort({ createdAt: -1 });
     res.json({ count: docs.length, snippets: docs });
     return;
   }
 
-  res.json({ count: snippetsStore.length, snippets: snippetsStore });
+  const filtered = snippetsStore.filter((s) => {
+    const matchesLang = !language || s.language.toLowerCase() === language;
+    const matchesQ =
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.description.toLowerCase().includes(q) ||
+      s.tags.some((t) => t.toLowerCase().includes(q));
+    return matchesLang && matchesQ;
+  });
+
+  res.json({ count: filtered.length, snippets: filtered });
 });
 
 snippetsRouter.post("/", async (req, res) => {
@@ -112,6 +135,56 @@ snippetsRouter.get("/:id", async (req, res) => {
   res.json({ snippet });
 });
 
+snippetsRouter.put("/:id", async (req, res) => {
+  const { title, description, language, code, tags } = req.body ?? {};
+  const updates = {};
+  if (typeof title === "string" && title.trim()) updates.title = title.trim();
+  if (typeof description === "string") updates.description = description.trim();
+  if (typeof language === "string" && language.trim()) updates.language = language.trim();
+  if (typeof code === "string" && code.trim()) updates.code = code;
+  if (Array.isArray(tags)) updates.tags = tags.filter((t) => typeof t === "string");
+
+  if (isDbConnected()) {
+    const updated = await SnippetModel.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+    }).catch(() => null);
+    if (!updated) {
+      res.status(404).json({ error: "Snippet not found" });
+      return;
+    }
+    res.json({ snippet: updated });
+    return;
+  }
+
+  const found = snippetsStore.find((s) => s.id === req.params.id);
+  if (!found) {
+    res.status(404).json({ error: "Snippet not found" });
+    return;
+  }
+  Object.assign(found, updates);
+  res.json({ snippet: found });
+});
+
+snippetsRouter.delete("/:id", async (req, res) => {
+  if (isDbConnected()) {
+    const deleted = await SnippetModel.findByIdAndDelete(req.params.id).catch(() => null);
+    if (!deleted) {
+      res.status(404).json({ error: "Snippet not found" });
+      return;
+    }
+    res.json({ deleted: req.params.id });
+    return;
+  }
+
+  const idx = snippetsStore.findIndex((s) => s.id === req.params.id);
+  if (idx === -1) {
+    res.status(404).json({ error: "Snippet not found" });
+    return;
+  }
+  snippetsStore.splice(idx, 1);
+  res.json({ deleted: req.params.id });
+});
+
 snippetsRouter.post("/:id/share", async (req, res) => {
   const token = randomUUID().slice(0, 12);
 
@@ -136,6 +209,31 @@ snippetsRouter.post("/:id/share", async (req, res) => {
   }
   found.isPublic = true;
   found.shareToken = token;
+  res.json({ snippet: found });
+});
+
+snippetsRouter.delete("/:id/share", async (req, res) => {
+  if (isDbConnected()) {
+    const updated = await SnippetModel.findByIdAndUpdate(
+      req.params.id,
+      { isPublic: false, $unset: { shareToken: 1 } },
+      { new: true }
+    ).catch(() => null);
+    if (!updated) {
+      res.status(404).json({ error: "Snippet not found" });
+      return;
+    }
+    res.json({ snippet: updated });
+    return;
+  }
+
+  const found = snippetsStore.find((s) => s.id === req.params.id);
+  if (!found) {
+    res.status(404).json({ error: "Snippet not found" });
+    return;
+  }
+  found.isPublic = false;
+  delete found.shareToken;
   res.json({ snippet: found });
 });
 

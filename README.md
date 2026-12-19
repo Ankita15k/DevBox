@@ -151,6 +151,7 @@ DevBox/
 │   └── dev.mjs
 │
 ├── docs/
+│   ├── API_SPEC.md
 │   ├── ARCHITECTURE.md
 │   ├── FAQ.md
 │   ├── ROADMAP.md
@@ -254,6 +255,7 @@ npm run dev:frontend
 ## 📚 Documentation
 
 - [Software Requirements Specification](./docs/SRS.md)
+- [Predefined API & Page Specification](./docs/API_SPEC.md)
 - [Contributor Implementation Plan (145+ Tools)](./IMPLEMENTATION_PLAN.md)
 - [System Architecture](./docs/ARCHITECTURE.md)
 - [Development Roadmap](./docs/ROADMAP.md)

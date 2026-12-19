@@ -1,6 +1,6 @@
 # DevBox Contributor Implementation Plan
 
-This document translates [docs/SRS.md](./docs/SRS.md) and [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) into a concrete, contributor-ready implementation plan. It covers the full catalog of **145+ developer utilities** across **15 categories**, their **access model** (`Public` vs. `Auth Required`), **execution layer**, and **step-by-step contributor workflow**.
+This document translates [docs/SRS.md](./docs/SRS.md), [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), and [docs/API_SPEC.md](./docs/API_SPEC.md) into a concrete, contributor-ready implementation plan. All frontend pages and backend APIs are predefined—contributors only build modular tools inside the established structure.
 
 ---
 

@@ -42,7 +42,7 @@ test("GET /api/v1/tools lists all 10 tools and supports search", async () => {
   }
 });
 
-test("Auth register, login, and favorites flow works", async () => {
+test("Auth register, profile, and favorites flow works", async () => {
   const { server, baseUrl } = await startTestServer();
   try {
     const regRes = await fetch(`${baseUrl}/auth/register`, {
@@ -74,6 +74,33 @@ test("Auth register, login, and favorites flow works", async () => {
     assert.equal(listFavRes.status, 200);
     const listFavData = await listFavRes.json();
     assert.deepEqual(listFavData.favorites, ["json-formatter"]);
+  } finally {
+    server.close();
+  }
+});
+
+test("Snippets CRUD, share, and admin guard work", async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const createRes = await fetch(`${baseUrl}/snippets`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: "Test Snippet",
+        language: "javascript",
+        code: "console.log('devbox');",
+        isPublic: true,
+      }),
+    });
+    assert.equal(createRes.status, 201);
+    const created = await createRes.json();
+    assert.ok(created.snippet.shareToken);
+
+    const sharedRes = await fetch(`${baseUrl}/shared/${created.snippet.shareToken}`);
+    assert.equal(sharedRes.status, 200);
+
+    const adminRes = await fetch(`${baseUrl}/admin/analytics`);
+    assert.equal(adminRes.status, 401);
   } finally {
     server.close();
   }

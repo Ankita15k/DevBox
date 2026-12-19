@@ -8,8 +8,9 @@ import { uuidGeneratorTool } from "./uuid-generator/index.jsx";
 import { cssShadowGeneratorTool } from "./css-shadow-generator/index.jsx";
 import { urlParserTool } from "./url-parser/index.jsx";
 import { hashGeneratorTool } from "./hash-generator/index.jsx";
+import { PLANNED_TOOLS } from "./plannedCatalog.js";
 
-export const TOOL_REGISTRY = [
+export const IMPLEMENTED_TOOLS = [
   jsonFormatterTool,
   regexTesterTool,
   jwtDecoderTool,
@@ -20,8 +21,10 @@ export const TOOL_REGISTRY = [
   cssShadowGeneratorTool,
   urlParserTool,
   hashGeneratorTool,
-];
+].map((tool) => ({ ...tool, isImplemented: true }));
+
+export const TOOL_REGISTRY = [...IMPLEMENTED_TOOLS, ...PLANNED_TOOLS];
 
 export function getToolById(toolId) {
-  return TOOL_REGISTRY.find((tool) => tool.id === toolId) ?? null;
+  return IMPLEMENTED_TOOLS.find((tool) => tool.id === toolId) ?? null;
 }

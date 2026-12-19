@@ -10,6 +10,16 @@ import { CtaBanner } from "./components/CtaBanner.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { ToolModal } from "./components/ToolModal.jsx";
 import { ToolPage } from "./pages/ToolPage.jsx";
+import { ToolsExplorerPage } from "./pages/ToolsExplorerPage.jsx";
+import { LoginPage } from "./pages/LoginPage.jsx";
+import { RegisterPage } from "./pages/RegisterPage.jsx";
+import { DashboardPage } from "./pages/DashboardPage.jsx";
+import { SnippetsPage } from "./pages/SnippetsPage.jsx";
+import { FavoritesPage } from "./pages/FavoritesPage.jsx";
+import { SharedSnippetPage } from "./pages/SharedSnippetPage.jsx";
+import { ProfilePage } from "./pages/ProfilePage.jsx";
+import { AdminDashboardPage } from "./pages/AdminDashboardPage.jsx";
+import { ContributorDocsPage } from "./pages/ContributorDocsPage.jsx";
 import { fetchHealth, fetchTools } from "./services/api.js";
 import { TOOL_REGISTRY } from "./tools/registry.js";
 
@@ -50,10 +60,7 @@ export function App() {
 
   const scrollToTools = () => {
     if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => {
-        document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      navigate("/tools");
       return;
     }
     document.getElementById("tools")?.scrollIntoView({ behavior: "smooth" });
@@ -96,7 +103,17 @@ export function App() {
               </>
             }
           />
+          <Route path="/tools" element={<ToolsExplorerPage />} />
           <Route path="/tools/:toolId" element={<ToolPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/snippets" element={<SnippetsPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/shared/:token" element={<SharedSnippetPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/docs/contributing" element={<ContributorDocsPage />} />
         </Routes>
       </main>
 

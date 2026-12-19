@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { getToolById, TOOL_REGISTRY } from "../tools/registry.js";
+import { getToolById, IMPLEMENTED_TOOLS } from "../tools/registry.js";
 
 export function ToolPage() {
   const { toolId } = useParams();
@@ -71,7 +71,7 @@ export function ToolPage() {
           More Developer Tools
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {TOOL_REGISTRY.filter((t) => t.id !== tool.id).map((other) => (
+          {IMPLEMENTED_TOOLS.filter((t) => t.id !== tool.id).map((other) => (
             <Link
               key={other.id}
               to={other.path}
