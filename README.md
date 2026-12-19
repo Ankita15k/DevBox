@@ -163,8 +163,11 @@ DevBox/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   ├── documentation.yml
 │   │   ├── feature_request.yml
-│   │   └── config.yml
+│   │   ├── good_first_issue.yml
+│   │   └── new_tool_proposal.yml
 │   ├── workflows/
 │   │   └── ci.yml
 │   ├── FUNDING.yml

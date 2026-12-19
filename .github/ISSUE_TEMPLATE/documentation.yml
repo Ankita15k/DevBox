@@ -1,0 +1,46 @@
+name: 📚 Documentation Update
+description: Report missing, unclear, or outdated documentation, or propose a new guide
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us keep DevBox documentation clear and beginner-friendly! Use this template for `README.md`, `CONTRIBUTING.md`, `docs/`, or inline comment improvements.
+
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: Type of Documentation Change
+      options:
+        - Typo / grammar / broken link
+        - Outdated information
+        - Missing documentation / new guide
+        - Unclear setup or contributor instructions
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: doc_location
+    attributes:
+      label: Affected File(s) or Section
+      placeholder: e.g., docs/SETUP.md (Local Development section)
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What Should Be Changed?
+      description: Describe what is wrong, missing, or confusing, and suggest the improvement if possible.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I'd like to open a PR for this documentation update (comment below to get assigned).
+          required: false
