@@ -43,7 +43,7 @@
 ## ⚡ Features
 
 ### Available Now
-- 🧰 **10 Interactive Developer Utilities** — JSON Formatter, Regex Tester, JWT Decoder, Markdown Previewer, Color Palette Generator, Base64 Encoder, UUID Generator, CSS Shadow Generator, URL Parser, and Hash Generator (SHA-256)
+- 🧰 **11 Interactive Developer Utilities** — JSON Formatter, Regex Tester, JWT Decoder, Markdown Previewer, Color Palette Generator, Base64 Encoder, UUID Generator, CSS Shadow Generator, URL Parser, Hash Generator (SHA-256), and ROT13 Encoder/Decoder
 - 🔍 **Instant Tool Search (`Ctrl + K`)** — Filter utilities in real time by name, category, or tag
 - 🌙 **Dark & Light Mode** — Full theme toggle across the entire UI
 - 🧩 **Modular Monorepo Architecture** — Shared `@devbox/tool-contracts` package for standardized tool definitions

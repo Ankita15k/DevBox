@@ -8,6 +8,7 @@ import { uuidGeneratorTool } from "./uuid-generator/index.jsx";
 import { cssShadowGeneratorTool } from "./css-shadow-generator/index.jsx";
 import { urlParserTool } from "./url-parser/index.jsx";
 import { hashGeneratorTool } from "./hash-generator/index.jsx";
+import { rot13EncoderDecoderTool } from "./rot13-encoder-decoder/index.jsx";
 import { PLANNED_TOOLS } from "./plannedCatalog.js";
 
 export const IMPLEMENTED_TOOLS = [
@@ -21,6 +22,7 @@ export const IMPLEMENTED_TOOLS = [
   cssShadowGeneratorTool,
   urlParserTool,
   hashGeneratorTool,
+  rot13EncoderDecoderTool,
 ].map((tool) => ({ ...tool, isImplemented: true }));
 
 export const TOOL_REGISTRY = [...IMPLEMENTED_TOOLS, ...PLANNED_TOOLS];
