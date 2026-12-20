@@ -173,6 +173,7 @@ DevBox/
 │   │   ├── ai-issue-summary.yml
 │   │   ├── ci.yml
 │   │   ├── first-time-greeter.yml
+│   │   ├── pr-auto-label.yml
 │   │   └── pr-branch-guard.yml
 │   ├── FUNDING.yml
 │   └── PULL_REQUEST_TEMPLATE.md
