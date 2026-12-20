@@ -1,0 +1,41 @@
+name: First-Time Contributor Greeting
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet:
+    name: Greet new contributor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post welcome message
+        uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            Welcome to **DevBox**! 🎉 Thank you for opening your very first issue in this repository.
+
+            A maintainer will review it soon. If you'd like to work on this issue, please comment so we can assign it to you before you open a PR.
+
+            While you wait, feel free to check out:
+            - [CONTRIBUTING.md](./CONTRIBUTING.md) (contributor workflow & coding standards)
+            - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (all planned tools & access tiers)
+            - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+
+            ⭐ If you're enjoying DevBox, don't forget to star the repository!
+          pr-message: |
+            Welcome to **DevBox** and thank you for submitting your first pull request! 🚀
+
+            A few quick reminders while CI runs:
+            - Make sure your PR targets the **`dev`** branch (only `@Ankita15k` merges into `main`).
+            - Ensure `npm test` and `npm run build` pass cleanly.
+            - Maintainers will review your PR shortly and share feedback if anything needs adjustment.
+
+            Thank you for helping build DevBox! 💜

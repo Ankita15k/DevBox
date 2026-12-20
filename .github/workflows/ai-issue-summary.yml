@@ -1,0 +1,85 @@
+name: AI Issue Summary
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  models: read
+
+jobs:
+  summarize-issue:
+    name: Summarize newly opened issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate AI issue summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const title = issue.title || "";
+            const body = (issue.body || "").slice(0, 4000);
+            const labels = (issue.labels || []).map((l) => l.name);
+
+            const systemPrompt = [
+              "You are a concise, helpful open-source triage assistant for DevBox (a modular MERN + React/Vite/Tailwind developer toolbox).",
+              "Summarize the GitHub issue clearly in Markdown with these exact sections:",
+              "1. **Summary** (1-2 sentences)",
+              "2. **Area & Scope** (Frontend / Backend / Tool / Docs / CI)",
+              "3. **Key Action Items** (2-4 bullet points)",
+              "4. **Suggested Next Step** (1 sentence, referencing CONTRIBUTING.md or IMPLEMENTATION_PLAN.md if relevant)"
+            ].join("\n");
+
+            let summaryMarkdown = "";
+
+            try {
+              const response = await fetch("https://models.inference.ai.azure.com/chat/completions", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+                },
+                body: JSON.stringify({
+                  model: "gpt-4o-mini",
+                  temperature: 0.2,
+                  max_tokens: 350,
+                  messages: [
+                    { role: "system", content: systemPrompt },
+                    {
+                      role: "user",
+                      content: `Issue #${issue.number}: ${title}\nLabels: ${labels.join(", ") || "none"}\n\n${body}`,
+                    },
+                  ],
+                }),
+              });
+
+              if (response.ok) {
+                const data = await response.json();
+                summaryMarkdown = data?.choices?.[0]?.message?.content?.trim() || "";
+              } else {
+                core.info(`GitHub Models API returned ${response.status}; using fallback summary.`);
+              }
+            } catch (err) {
+              core.info(`GitHub Models API call failed (${err.message}); using fallback summary.`);
+            }
+
+            if (!summaryMarkdown) {
+              const cleanLines = body
+                .split("\n")
+                .map((l) => l.trim())
+                .filter((l) => l && !l.startsWith("###") && !l.startsWith("<!--"));
+              const preview = cleanLines.slice(0, 3).join(" ").slice(0, 260) || "No description provided.";
+              summaryMarkdown = [
+                `**Summary:** ${title} — ${preview}`,
+                `**Labels:** ${labels.length ? labels.map((l) => `\`${l}\``).join(", ") : "Needs triage"}`,
+                `**Suggested Next Step:** Review against \`docs/API_SPEC.md\` and \`IMPLEMENTATION_PLAN.md\`, then assign a contributor to target the \`dev\` branch.`
+              ].join("\n\n");
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: `### 🤖 AI Issue Summary\n\n${summaryMarkdown}\n\n---\n<sub>Automated triage summary for #${issue.number}</sub>`,
+            });

@@ -45,6 +45,40 @@ You don't need to be a senior engineer to contribute. Here are ways to help at e
 
 ## Step-by-Step Contributor Workflow
 
+### Quick PR Workflow Summary
+
+Every contributor should follow this exact workflow:
+
+```bash
+# Fork and clone DevBox
+git clone https://github.com/USERNAME/DevBox.git
+cd DevBox
+
+# Add original repository
+git remote add upstream https://github.com/Ankita15k/DevBox.git
+
+# Synchronize dev
+git fetch upstream
+git checkout dev
+git pull upstream dev
+
+# Create feature branch
+git checkout -b feature/json-formatter
+
+# Make changes
+git add .
+git commit -m "feat: add JSON formatter"
+
+# Push feature branch
+git push origin feature/json-formatter
+```
+
+Then open a Pull Request on GitHub targeting **`dev`**:
+- **Base branch:** `dev`
+- **Compare:** `feature/json-formatter → dev`
+
+---
+
 ### 1. ⭐ Star the Repository
 
 Visit [Ankita15k/DevBox](https://github.com/Ankita15k/DevBox) and click the **Star** button in the top-right corner.
@@ -94,13 +128,14 @@ npm run dev
 
 See [docs/SETUP.md](./docs/SETUP.md) for environment variable and deployment details.
 
-### 6. Sync Your `main` Branch
+### 6. Sync Your `dev` Branch
 
-Before creating a new branch, make sure your `main` branch is up to date:
+All contributor pull requests must target the **`dev`** branch (only `@Ankita15k` can open PRs targeting `main`; unauthorized PRs to `main` are automatically closed). Before creating a feature branch, sync `dev`:
 
 ```bash
-git checkout main
-git pull upstream main
+git fetch upstream
+git checkout dev
+git pull upstream dev
 ```
 
 ### 7. Create a Feature Branch
@@ -172,25 +207,26 @@ git push origin feature/issue-12-base64-tool
 
 1. Go to [Ankita15k/DevBox](https://github.com/Ankita15k/DevBox) on GitHub.
 2. Click **Compare & pull request** next to your recently pushed branch.
-3. Fill out the [Pull Request Template](./.github/PULL_REQUEST_TEMPLATE.md) clearly:
+3. **Important:** Set the base branch to **`dev`** (not `main`).
+4. Fill out the [Pull Request Template](./.github/PULL_REQUEST_TEMPLATE.md) clearly:
    - Summarize what changed and why.
    - Link the related issue (e.g., `Closes #12`).
    - Include screenshots or GIFs for any UI changes.
-4. Submit the PR and keep an eye on review comments!
+5. Submit the PR and keep an eye on review comments!
 
-### 12. Sync After Your PR Is Merged (or When Behind `main`)
+### 12. Sync After Your PR Is Merged (or When Behind `dev`)
 
 ```bash
-git checkout main
-git pull upstream main
-git push origin main
+git checkout dev
+git pull upstream dev
+git push origin dev
 ```
 
-If an open PR branch needs updates from `main`:
+If an open PR branch needs updates from `dev`:
 
 ```bash
 git checkout your-branch-name
-git merge main
+git merge dev
 git push origin your-branch-name
 ```
 
