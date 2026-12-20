@@ -40,6 +40,7 @@ Fixes #<!-- issue number -->
 
 ## Checklist
 
+- [ ] My PR targets the `dev` branch (only `@Ankita15k` creates PRs to `main`)
 - [ ] Code follows the modular conventions in `CONTRIBUTING.md` and `docs/SRS.md`
 - [ ] I did not modify unrelated tool modules or files outside this issue's scope
 - [ ] Input validation and authorization checks are included for any new/modified API endpoints

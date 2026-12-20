@@ -170,7 +170,11 @@ DevBox/
 │   │   ├── good_first_issue.yml
 │   │   └── new_tool_proposal.yml
 │   ├── workflows/
-│   │   └── ci.yml
+│   │   ├── ai-issue-summary.yml
+│   │   ├── ci.yml
+│   │   ├── first-time-greeter.yml
+│   │   ├── pr-auto-label.yml
+│   │   └── pr-branch-guard.yml
 │   ├── FUNDING.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 │
@@ -286,7 +290,30 @@ We welcome contributions from developers of all experience levels!
 1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) carefully.
 2. Check [open issues](../../issues) — look for `good first issue` if you're new.
 3. Comment on the issue you want to work on and wait to be assigned before opening a PR.
-4. Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+4. Target all contributor pull requests to the **`dev`** branch (`feature/your-branch → dev`). Only `@Ankita15k` can open PRs to `main`.
+5. Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+**Quick PR Workflow:**
+
+```bash
+# Fork and clone DevBox
+git clone https://github.com/USERNAME/DevBox.git
+cd DevBox
+
+# Add original repository & synchronize dev
+git remote add upstream https://github.com/Ankita15k/DevBox.git
+git fetch upstream
+git checkout dev
+git pull upstream dev
+
+# Create feature branch, commit, and push
+git checkout -b feature/json-formatter
+git add .
+git commit -m "feat: add JSON formatter"
+git push origin feature/json-formatter
+```
+
+Then create a Pull Request with **Base branch: `dev`** (`feature/json-formatter → dev`).
 
 ---
 

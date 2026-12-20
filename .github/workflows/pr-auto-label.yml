@@ -1,0 +1,95 @@
+name: PR Auto-Label & Safety Check
+
+on:
+  pull_request_target:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  pull-requests: write
+  issues: read
+
+jobs:
+  auto-label:
+    name: Auto-label PR by changed files and linked issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect changed files, sync linked issue labels, and check .env
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const prNumber = pr.number;
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const labels = new Set();
+            let hasEnvFile = false;
+
+            for (const file of files) {
+              const name = file.filename;
+              if (name.endsWith(".env") || name.includes("/.env.")) {
+                if (!name.endsWith(".env.example")) {
+                  hasEnvFile = true;
+                }
+              }
+              if (name.startsWith("frontend/src/tools/")) labels.add("new-tool");
+              if (name.startsWith("frontend/")) labels.add("frontend");
+              if (name.startsWith("backend/")) labels.add("backend");
+              if (name.startsWith("packages/")) labels.add("contracts");
+              if (name.startsWith("docs/") || name.endsWith(".md")) labels.add("documentation");
+              if (name.startsWith(".github/")) labels.add("ci-cd");
+            }
+
+            // Extract referenced issue numbers from PR title & body (e.g. Fixes #12, Closes #34, #56)
+            const text = `${pr.title || ""}\n${pr.body || ""}`;
+            const issueNumbers = new Set();
+            const issueRefRegex = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|related(?:\s+to)?|issue)?\s*#(\d+)/gi;
+            let match;
+            while ((match = issueRefRegex.exec(text)) !== null) {
+              const num = Number(match[1]);
+              if (num && num !== prNumber) {
+                issueNumbers.add(num);
+              }
+            }
+
+            for (const issueNumber of issueNumbers) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                });
+                if (!issue.pull_request && Array.isArray(issue.labels)) {
+                  for (const label of issue.labels) {
+                    if (label?.name) {
+                      labels.add(label.name);
+                    }
+                  }
+                }
+              } catch (err) {
+                core.info(`Skipping #${issueNumber}: ${err.message}`);
+              }
+            }
+
+            if (labels.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                labels: [...labels],
+              });
+            }
+
+            if (hasEnvFile) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body: "⚠️ **Security Warning:** A `.env` file was detected in this pull request. Please remove it and use `.env.example` instead.",
+              });
+            }
