@@ -34,5 +34,10 @@ export function createApp() {
     res.status(404).json({ error: "Endpoint not found" });
   });
 
+  app.use((err, _req, res, _next) => {
+    console.error("Unhandled API error:", err);
+    res.status(500).json({ error: "Internal server error" });
+  });
+
   return app;
 }

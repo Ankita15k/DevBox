@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PageHeader } from "../components/PageHeader.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -9,6 +9,12 @@ export function ProfilePage() {
   const [name, setName] = useState(user?.name ?? "");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (user?.name) {
+      setName(user.name);
+    }
+  }, [user]);
 
   const handleSave = async (e) => {
     e.preventDefault();

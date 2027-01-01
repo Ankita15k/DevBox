@@ -43,37 +43,46 @@ export const snippetsStore = [
 export const snippetsRouter = Router();
 export const sharedRouter = Router();
 
-snippetsRouter.get("/", async (req, res) => {
-  const q = typeof req.query.q === "string" ? req.query.q.trim().toLowerCase() : "";
-  const language =
-    typeof req.query.language === "string" ? req.query.language.trim().toLowerCase() : "";
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
-  if (isDbConnected()) {
-    const filter = {};
-    if (language) filter.language = new RegExp(`^${language}$`, "i");
-    if (q) {
-      filter.$or = [
-        { title: new RegExp(q, "i") },
-        { description: new RegExp(q, "i") },
-        { tags: new RegExp(q, "i") },
-      ];
+snippetsRouter.get("/", async (req, res, next) => {
+  try {
+    const q = typeof req.query.q === "string" ? req.query.q.trim().toLowerCase() : "";
+    const language =
+      typeof req.query.language === "string" ? req.query.language.trim().toLowerCase() : "";
+
+    if (isDbConnected()) {
+      const filter = {};
+      if (language) filter.language = new RegExp(`^${escapeRegex(language)}$`, "i");
+      if (q) {
+        const safeQ = escapeRegex(q);
+        filter.$or = [
+          { title: new RegExp(safeQ, "i") },
+          { description: new RegExp(safeQ, "i") },
+          { tags: new RegExp(safeQ, "i") },
+        ];
+      }
+      const docs = await SnippetModel.find(filter).sort({ createdAt: -1 });
+      res.json({ count: docs.length, snippets: docs });
+      return;
     }
-    const docs = await SnippetModel.find(filter).sort({ createdAt: -1 });
-    res.json({ count: docs.length, snippets: docs });
-    return;
+
+    const filtered = snippetsStore.filter((s) => {
+      const matchesLang = !language || s.language.toLowerCase() === language;
+      const matchesQ =
+        !q ||
+        s.title.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q) ||
+        s.tags.some((t) => t.toLowerCase().includes(q));
+      return matchesLang && matchesQ;
+    });
+
+    res.json({ count: filtered.length, snippets: filtered });
+  } catch (err) {
+    next(err);
   }
-
-  const filtered = snippetsStore.filter((s) => {
-    const matchesLang = !language || s.language.toLowerCase() === language;
-    const matchesQ =
-      !q ||
-      s.title.toLowerCase().includes(q) ||
-      s.description.toLowerCase().includes(q) ||
-      s.tags.some((t) => t.toLowerCase().includes(q));
-    return matchesLang && matchesQ;
-  });
-
-  res.json({ count: filtered.length, snippets: filtered });
 });
 
 snippetsRouter.post("/", async (req, res) => {
