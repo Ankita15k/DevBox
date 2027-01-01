@@ -1,12 +1,29 @@
 import { ToolRunner } from "../shared/ToolRunner.jsx";
 
+function encodeUtf8Base64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+  return btoa(binary);
+}
+
+function decodeUtf8Base64(base64) {
+  const binary = atob(base64.trim());
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 export function Base64EncoderTool() {
   return (
     <ToolRunner
       defaultInput="Supercharge your development workflow!"
       primaryLabel="Encode Base64"
       secondaryLabel="Decode Base64"
-      onRun={(input, mode) => (mode === "secondary" ? atob(input) : btoa(input))}
+      onRun={(input, mode) =>
+        mode === "secondary" ? decodeUtf8Base64(input) : encodeUtf8Base64(input)
+      }
     />
   );
 }

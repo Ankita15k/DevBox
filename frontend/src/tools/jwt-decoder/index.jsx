@@ -1,5 +1,13 @@
 import { ToolRunner } from "../shared/ToolRunner.jsx";
 
+function decodeBase64Url(segment) {
+  const base64 = segment.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 export function JwtDecoderTool() {
   return (
     <ToolRunner
@@ -8,10 +16,8 @@ export function JwtDecoderTool() {
       onRun={(input) => {
         const parts = input.trim().split(".");
         if (parts.length < 2) throw new Error("Invalid JWT format");
-        const decodePart = (str) =>
-          JSON.parse(atob(str.replace(/-/g, "+").replace(/_/g, "/")));
         return JSON.stringify(
-          { header: decodePart(parts[0]), payload: decodePart(parts[1]) },
+          { header: decodeBase64Url(parts[0]), payload: decodeBase64Url(parts[1]) },
           null,
           2
         );
